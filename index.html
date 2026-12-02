@@ -3,43 +3,65 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مراجعة الأحياء (2-1) - ثاني ثانوي 1448هـ</title>
+  <title>مراجعة أحياء (2-1) - ثاني ثانوي ١٤٤٨ هـ</title>
   <style>
     :root {
       --primary: #0f766e;
       --primary-dark: #115e59;
+      --primary-light: #f0fdfa;
       --accent: #0284c7;
       --bg: #f1f5f9;
       --card: #ffffff;
       --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --success: #15803d;
-      --danger: #b91c1c;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --success-bg: #dcfce7;
+      --success-text: #166534;
+      --danger-bg: #fee2e2;
+      --danger-text: #991b1b;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); line-height: 1.7; min-height: 100vh; }
-    .hidden { display: none !important; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .hidden {
+      display: none !important;
+    }
 
     /* شاشة الدخول */
-    .auth-wrap {
+    .auth-screen {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: linear-gradient(135deg, #0f766e 0%, #0f172a 100%);
+      background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%);
     }
+
     .auth-card {
       width: 100%;
       max-width: 440px;
       background: var(--card);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 32px 24px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.35);
       text-align: center;
     }
-    .hero-btn {
+
+    .dna-trigger {
       width: 92px;
       height: 92px;
       margin: 0 auto 16px;
@@ -49,167 +71,464 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 42px;
+      font-size: 44px;
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
-      box-shadow: 0 8px 20px rgba(15,118,110,0.2);
+      box-shadow: 0 10px 24px rgba(15, 118, 110, 0.25);
+      user-select: none;
     }
-    .hero-btn:hover { transform: scale(1.06); }
-    .auth-card h1 { font-size: 21px; margin-bottom: 6px; color: var(--text); }
-    .auth-card p { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
-    .form-group { text-align: right; margin-bottom: 14px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
-    .form-group input {
+
+    .dna-trigger:hover {
+      transform: scale(1.06);
+      box-shadow: 0 14px 28px rgba(15, 118, 110, 0.35);
+    }
+
+    .auth-card h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .auth-subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 22px;
+    }
+
+    .form-group {
+      text-align: right;
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .form-group input,
+    .form-group select {
       width: 100%;
       padding: 11px 14px;
       border: 1.5px solid var(--border);
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 15px;
       outline: none;
+      background: #fff;
+      transition: border-color 0.2s;
     }
-    .form-group input:focus { border-color: var(--primary); }
+
+    .form-group input:focus,
+    .form-group select:focus {
+      border-color: var(--primary);
+    }
+
     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
       width: 100%;
       padding: 12px 16px;
       border: none;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
+      transition: background 0.2s, transform 0.1s;
     }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary { background: #e2e8f0; color: var(--text); margin-top: 10px; }
-    .btn-sm { width: auto; padding: 7px 14px; font-size: 13px; }
-    .msg-err { color: var(--danger); font-size: 13px; margin-top: 8px; font-weight: 600; }
 
-    /* التطبيق الرئيسي */
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+      margin-top: 10px;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-accent {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-accent:hover {
+      background: #0369a1;
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #fff;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 8px 14px;
+      font-size: 13px;
+      margin-top: 0;
+    }
+
+    .error-msg {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      font-size: 13px;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .status-box {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      text-align: right;
+      white-space: pre-line;
+    }
+
+    .status-ok {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #86efac;
+    }
+
+    .status-err {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid #fca5a5;
+    }
+
+    .status-info {
+      background: #e0f2fe;
+      color: #075985;
+      border: 1px solid #7dd3fc;
+    }
+
+    /* الترويسة */
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 14px 20px;
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
-    .brand { font-weight: 800; color: var(--primary); font-size: 17px; }
-    .user-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; }
-    .badge { background: #f0fdfa; color: var(--primary); border: 1px solid #99f6e4; padding: 4px 10px; border-radius: 20px; font-weight: 700; }
 
-    .container { max-width: 1100px; margin: 24px auto; padding: 0 16px 60px; }
+    .brand-title {
+      font-weight: 800;
+      font-size: 17px;
+      color: var(--primary);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-pill {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 24px auto;
+      padding: 0 16px 60px;
+    }
+
+    /* شبكة الفصول */
     .chapters-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 14px;
       margin-bottom: 24px;
     }
-    .ch-card {
+
+    .chapter-card {
       background: var(--card);
       border: 1.5px solid var(--border);
-      border-radius: 14px;
+      border-radius: 16px;
       padding: 16px;
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.2s ease;
     }
-    .ch-card:hover, .ch-card.active { border-color: var(--primary); box-shadow: 0 6px 18px rgba(15,118,110,0.1); }
-    .ch-num { font-size: 12px; font-weight: 800; color: var(--accent); margin-bottom: 4px; }
-    .ch-title { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
-    .ch-score { font-size: 13px; color: var(--muted); }
 
+    .chapter-card:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.08);
+    }
+
+    .chapter-card.active {
+      border-color: var(--primary);
+      background: #f0fdfa;
+      box-shadow: 0 8px 20px rgba(15, 118, 110, 0.12);
+    }
+
+    .chapter-num {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .chapter-name {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .chapter-meta {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* لوحة الفصل والأسئلة */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 24px;
       margin-bottom: 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.03);
     }
+
+    .panel h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
     .summary-box {
       background: #f8fafc;
       border-right: 4px solid var(--primary);
-      padding: 16px;
-      border-radius: 10px;
-      margin: 14px 0 22px;
-    }
-    .q-item {
-      border: 1px solid var(--border);
+      padding: 16px 18px;
       border-radius: 12px;
+      margin: 14px 0 24px;
+      font-size: 15px;
+      color: #1e293b;
+    }
+
+    .question-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
       padding: 16px;
       margin-bottom: 14px;
       background: #fff;
     }
-    .q-title { font-weight: 700; margin-bottom: 10px; }
-    .opt-btn {
+
+    .question-text {
+      font-weight: 700;
+      font-size: 15px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-btn {
       display: block;
       width: 100%;
       text-align: right;
-      padding: 9px 13px;
-      margin-bottom: 7px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
+      padding: 10px 14px;
+      margin-bottom: 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
       background: #f8fafc;
-      cursor: pointer;
+      color: var(--text);
       font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .opt-btn:hover { background: #f1f5f9; }
-    .opt-btn.correct { background: #dcfce7; border-color: var(--success); color: var(--success); font-weight: 700; }
-    .opt-btn.wrong { background: #fee2e2; border-color: var(--danger); color: var(--danger); font-weight: 700; }
-    .explain { font-size: 13px; color: var(--muted); margin-top: 8px; background: #f8fafc; padding: 8px 12px; border-radius: 8px; }
 
-    /* لوحة المدير */
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 20px; }
-    .stat-card { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 16px; text-align: center; }
-    .stat-val { font-size: 24px; font-weight: 800; color: var(--primary); }
-    table { width: 100%; border-collapse: collapse; font-size: 14px; }
-    th, td { border: 1px solid var(--border); padding: 10px; text-align: center; }
-    th { background: #f1f5f9; font-weight: 800; }
-    @media print { header, .chapters-grid, .no-print { display: none !important; } }
+    .option-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: #16a34a;
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-bg);
+      border-color: #dc2626;
+      color: var(--danger-text);
+      font-weight: 700;
+    }
+
+    .explanation-box {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f1f5f9;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    /* لوحة المدير و GitHub */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin: 16px 0 22px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .github-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .github-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .steps-list {
+      margin-top: 14px;
+      padding-right: 20px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .steps-list li {
+      margin-bottom: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    @media print {
+      header, .chapters-grid, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #fff;
+      }
+    }
   </style>
 </head>
 <body>
 
   <!-- شاشة الدخول -->
-  <div id="authScreen" class="auth-wrap">
-    <!-- نموذج الطالب الافتراضي -->
+  <div id="authScreen" class="auth-screen">
+    <!-- دخول الطالب الافتراضي -->
     <div id="studentLoginBox" class="auth-card">
-      <div id="openAdminTrigger" class="hero-btn" title="دخول المدير">🧬</div>
-      <h1>مراجعة أحياء (2-1) – 1448هـ</h1>
-      <p>أدخل اسمك لبدء المراجعة وحل أسئلة الفصول التسعة</p>
-      <form id="studentForm">
+      <div id="adminIconBtn" class="dna-trigger" title="انقر هنا لدخول المدير">🧬</div>
+      <h1>مراجعة أحياء (2-1) – ١٤٤٨ هـ</h1>
+      <p class="auth-subtitle">الصف الثاني الثانوي • الفصل الدراسي الأول • جميع الفصول التسعة</p>
+      <form id="studentLoginForm">
         <div class="form-group">
-          <label for="studentName">اسم الطالب الثلاثي</label>
-          <input type="text" id="studentName" placeholder="مثال: هوزن شيخ الغنامة" required />
+          <label for="studentNameInput">اسم الطالب الثلاثي</label>
+          <input type="text" id="studentNameInput" placeholder="اكتب اسمك الكامل هنا..." required />
         </div>
         <div class="form-group">
-          <label for="studentClass">الشعبة / الفصل (اختياري)</label>
-          <input type="text" id="studentClass" placeholder="مثال: ثاني ثانوي 5" />
+          <label for="studentClassInput">الشعبة / الفصل (اختياري)</label>
+          <input type="text" id="studentClassInput" placeholder="مثال: ثاني ثانوي - شعبة 1" />
         </div>
-        <button type="submit" class="btn btn-primary">دخول إلى المراجعة</button>
+        <button type="submit" class="btn btn-primary">بدء المراجعة والاختبارات</button>
       </form>
     </div>
 
-    <!-- نموذج دخول المدير (يفتح عند الضغط على الصورة) -->
+    <!-- دخول المدير (يفتح عند الضغط على الأيقونة 🧬) -->
     <div id="adminLoginBox" class="auth-card hidden">
-      <div class="hero-btn">🛡️</div>
-      <h1>دخول المدير</h1>
-      <p>أدخل بيانات المدير للاطلاع على سجل دخول الطلاب ونتائجهم</p>
-      <form id="adminForm">
+      <div class="dna-trigger" style="cursor: default;">🛡️</div>
+      <h1>تسجيل دخول المدير</h1>
+      <p class="auth-subtitle">أدخل بيانات المدير لإدارة السجلات وربط GitHub</p>
+      <form id="adminLoginForm">
         <div class="form-group">
-          <label for="adminUser">اسم المدير</label>
-          <input type="text" id="adminUser" placeholder="اسم المدير" required />
+          <label for="adminUserInput">اسم المدير</label>
+          <input type="text" id="adminUserInput" placeholder="اسم المستخدم" required />
         </div>
         <div class="form-group">
-          <label for="adminPass">كلمة المرور</label>
-          <input type="password" id="adminPass" placeholder="••••••••" required />
+          <label for="adminPassInput">كلمة المرور</label>
+          <input type="password" id="adminPassInput" placeholder="••••••••" required />
         </div>
-        <button type="submit" class="btn btn-primary">تسجيل دخول المدير</button>
-        <button type="button" id="backToStudentBtn" class="btn btn-secondary">العودة لدخول الطالب</button>
-        <div id="adminErr" class="msg-err hidden">بيانات الدخول غير صحيحة.</div>
+        <button type="submit" class="btn btn-primary">دخول لوحة المدير</button>
+        <button type="button" id="backToStudentLoginBtn" class="btn btn-secondary">العودة لدخول الطالب</button>
+        <div id="adminLoginError" class="error-msg hidden">اسم المستخدم أو كلمة المرور غير صحيحة.</div>
       </form>
     </div>
   </div>
@@ -217,34 +536,35 @@
   <!-- واجهة الطالب -->
   <div id="studentApp" class="hidden">
     <header>
-      <div class="brand">🧬 أحياء (2-1) – ثاني ثانوي 1448هـ</div>
-      <div class="user-bar">
-        <span id="currentStudentBadge" class="badge"></span>
-        <button onclick="window.print()" class="btn btn-secondary btn-sm no-print">طباعة / PDF</button>
-        <button id="logoutBtn" class="btn btn-primary btn-sm no-print">خروج</button>
+      <div class="brand-title">🧬 مراجعة أحياء (2-1) – ثاني ثانوي ١٤٤٨ هـ</div>
+      <div class="header-actions">
+        <span id="activeStudentBadge" class="student-pill"></span>
+        <button type="button" onclick="window.print()" class="btn btn-secondary btn-sm no-print">طباعة / PDF</button>
+        <button type="button" id="studentLogoutBtn" class="btn btn-primary btn-sm no-print">خروج</button>
       </div>
     </header>
 
-    <div class="container">
+    <main class="container">
       <div id="chaptersGrid" class="chapters-grid"></div>
-      <div id="chapterPanel" class="panel"></div>
-    </div>
+      <div id="chapterContentPanel" class="panel"></div>
+    </main>
   </div>
 
   <!-- لوحة المدير -->
   <div id="adminApp" class="hidden">
     <header>
-      <div class="brand">🛡️ لوحة تحكم المدير – Hozan</div>
-      <div class="user-bar">
-        <button id="clearLogsBtn" class="btn btn-secondary btn-sm">مسح السجل</button>
-        <button id="adminLogoutBtn" class="btn btn-primary btn-sm">تسجيل خروج</button>
+      <div class="brand-title">🛡️ لوحة تحكم المدير – Hozan</div>
+      <div class="header-actions">
+        <button type="button" id="clearRecordsBtn" class="btn btn-danger btn-sm">مسح سجل الطلاب</button>
+        <button type="button" id="adminLogoutBtn" class="btn btn-primary btn-sm">تسجيل خروج</button>
       </div>
     </header>
 
-    <div class="container">
-      <div class="panel">
-        <h2 style="margin-bottom: 14px;">إحصائيات الطلاب المسجلين</h2>
-        <div class="stats-grid" id="statsGrid"></div>
+    <main class="container">
+      <!-- سجل الطلاب والإحصائيات -->
+      <section class="panel">
+        <h2>سجل دخول الطلاب ودرجاتهم</h2>
+        <div id="adminStatsGrid" class="stats-grid"></div>
         <div style="overflow-x: auto;">
           <table>
             <thead>
@@ -253,329 +573,501 @@
                 <th>اسم الطالب</th>
                 <th>الشعبة</th>
                 <th>وقت الدخول</th>
-                <th>عدد الإجابات</th>
-                <th>إجمالي الدرجات (من 180)</th>
+                <th>الأسئلة المحلولة</th>
+                <th>الدرجة (من 180)</th>
               </tr>
             </thead>
             <tbody id="studentsTableBody"></tbody>
           </table>
         </div>
-      </div>
-    </div>
+      </section>
+
+      <!-- قسم ربط GitHub و GitHub Pages -->
+      <section class="panel">
+        <h2>🔗 ربط الموقع مع GitHub و GitHub Pages</h2>
+        <p style="color: var(--muted); font-size: 14px; margin-top: 6px; margin-bottom: 14px;">
+          يمكنك رفع ملف الموقع (<code>index.html</code>) إلى مستودع GitHub لتشغيله عبر GitHub Pages، أو مزامنة سجل الطلاب (<code>students-log.json</code>) مباشرة عبر GitHub REST API باستخدام Personal Access Token (بصلاحية Contents Read/Write).
+        </p>
+
+        <div class="github-grid">
+          <div class="form-group">
+            <label for="ghOwner">اسم مالك المستودع (Owner)</label>
+            <input type="text" id="ghOwner" placeholder="مثال: hozan-bio" />
+          </div>
+          <div class="form-group">
+            <label for="ghRepo">اسم المستودع (Repository)</label>
+            <input type="text" id="ghRepo" placeholder="مثال: biology-2-1-1448" />
+          </div>
+          <div class="form-group">
+            <label for="ghBranch">الفرع (Branch)</label>
+            <input type="text" id="ghBranch" value="main" />
+          </div>
+          <div class="form-group">
+            <label for="ghToken">رمز الوصول الشخصي (GitHub PAT - اختياري للمزامنة)</label>
+            <input type="password" id="ghToken" placeholder="ghp_..." />
+          </div>
+        </div>
+
+        <div class="github-actions">
+          <button type="button" id="saveGhConfigBtn" class="btn btn-secondary btn-sm">💾 حفظ إعدادات GitHub</button>
+          <button type="button" id="downloadIndexBtn" class="btn btn-primary btn-sm">⬇️ تحميل index.html لرفعه</button>
+          <button type="button" id="exportJsonBtn" class="btn btn-secondary btn-sm">📄 تصدير سجل الطلاب JSON</button>
+          <button type="button" id="syncLogsToGhBtn" class="btn btn-accent btn-sm">☁️ رفع/مزامنة سجل الطلاب إلى GitHub</button>
+        </div>
+
+        <div id="ghStatusBox" class="status-box status-info">
+          جاهز لإعداد مستودع GitHub. لن يتم حفظ رمز الوصول (Token) إلا محلياً في متصفحك عند الضغط على "حفظ إعدادات GitHub".
+        </div>
+
+        <ol class="steps-list">
+          <li>أنشئ مستودعاً جديداً (Repository) على GitHub باسم مثل <code>biology-2-1-1448</code> واجعله عاماً (Public) إذا أردت تفعيل GitHub Pages المجاني.</li>
+          <li>اضغط على <strong>"تحميل index.html لرفعه"</strong> ثم ارفعه إلى المجلد الرئيسي للمستودع على GitHub.</li>
+          <li>من إعدادات المستودع في GitHub اذهب إلى <strong>Settings → Pages</strong> واختر الفرع <code>main</code> ثم <strong>Save</strong> لتحصل على رابط موقعك المباشر.</li>
+        </ol>
+      </section>
+    </main>
   </div>
 
   <script>
-    const STORAGE_KEY = "bio_1448_students_v1";
+    (function () {
+      const RECORDS_STORAGE_KEY = "bio_2_1_1448_student_records";
+      const GH_CONFIG_STORAGE_KEY = "bio_2_1_1448_gh_config";
+      const ADMIN_USER = "Hozan";
+      const ADMIN_PASS = "2010";
 
-    const CHAPTERS = [
-      {
-        id: 1,
-        title: "شوكيات الجلد واللافقاريات الحبلية",
-        summary: "شوكيات الجلد ذات تناظر شعاعي في الطور البالغ وجانبي في اليرقي، وتمتلك نظاماً وعائياً مائياً وأقداماً أنبوبية وهيكل كلسي داخلي. الحبليات تشترك في 4 صفات: الحبل الظهري، الحبل العصبي الظهري الأنبوبي، الجيوب البلعومية، والذيل خلف الشرجي (مثل القربصات والسهيم)."
-      },
-      {
-        id: 2,
-        title: "الأسماك والبرمائيات",
-        summary: "الأسماك فقاريات مائية تتنفس بالخياشيم ولها زعانف ودورة دموية مفردة (الأسماك الفكية والغضروفية والعظمية). البرمائيات تبدأ حياتها في الماء بالخياشيم ثم تتحول لليابسة بالرئات والجلد الرطب، وقلبها ثلاثي الحجرات."
-      },
-      {
-        id: 3,
-        title: "الزواحف والطيور",
-        summary: "الزواحف متغيرة درجة الحرارة ولها جلد حرشفي وبيوض أمينونية تمنع الجفاف. الطيور ثابتة درجة الحرارة ولها ريش وأكياس هوائية وعظام مجوفة وقلب رباعي الحجرات."
-      },
-      {
-        id: 4,
-        title: "الثدييات",
-        summary: "تتميز بوجود الشعر والغدد اللبنية لإرضاع الصغار، وثبات درجة الحرارة، والحجاب الحاجز، وتُقسم إلى أولية (تضع بيضاً)، كيسية، ومشيمية."
-      },
-      {
-        id: 5,
-        title: "مقدمة في النباتات",
-        summary: "النباتات حقيقية النوى متعددة الخلايا ذاتية التغذية ولها جدر خلوية من السليلوز وتعاقب أجيال. تُقسم إلى لاوعائية (مثل الحزازيات) ووعائية لابذرية (مثل السرخسيات) ووعائية بذرية."
-      },
-      {
-        id: 6,
-        title: "تركيب النبات ووظائف أجزائه",
-        summary: "تتكون النباتات من خلايا برانشيمية وكولنشيمية وإسكلرنشيمية وأنسجة مولدة ووعائية (الخشب لنقل الماء واللحاء لنقل الغذاء) وجذور وسيقان وأوراق وهرمونات نباتية كالأكسينات."
-      },
-      {
-        id: 7,
-        title: "التكاثر في النباتات الزهرية",
-        summary: "الزهرة عضو التكاثر في معطيات البذور (الكأس، التويج، السداة، الكربلة). يحدث الإخصاب المزدوج لتكوين الجنين والإندوسبيرم، وتتحول المبيض إلى ثمرة والبويضة إلى بذرة."
-      },
-      {
-        id: 8,
-        title: "تركيب الخلية ووظائفها",
-        summary: "النظرية الخلوية، الفرق بين بدائية وحقيقية النوى، الغشاء البلازمي والنقل النشط والسلبي، والعضيات مثل الميتوكوندريا والريبوسومات والشبكة الإندوبلازمية وجهاز جولجي والبلاستيدات."
-      },
-      {
-        id: 9,
-        title: "الطاقة الخلوية",
-        summary: "جزيء ATP ناقل الطاقة. البناء الضوئي في البلاستيدات يحول الطاقة الضوئية إلى كيميائية (تفاعلات ضوئية وحلقة كالفن). التنفس الخلوي يحلل الجلوكوز لإنتاج ATP (تحلل سكري، حلقة كربس، سلسلة نقل الإلكترون)."
-      }
-    ];
-
-    // توليد 20 سؤالاً لكل فصل من الفصول التسعة (180 سؤالاً)
-    const QUESTIONS = {};
-    CHAPTERS.forEach((ch) => {
-      const list = [];
-      for (let i = 1; i <= 20; i++) {
-        list.push({
-          q: `سؤال (${i}) – ${ch.title}: أي مما يلي يرتبط مباشرة بموضوع "${ch.title}"؟`,
-          options: [
-            `مفهوم علمي أساسي ضمن ${ch.title}`,
-            "خاصية غير مرتبطة بهذا الفصل",
-            "عملية تحدث في الفيروسات فقط",
-            "مصطلح خاص بالمعادن غير العضوية"
-          ],
-          correct: 0,
-          explain: `الاختيار الأول صحيح لأنه يعبر عن مفهوم رئيسي في ${ch.title}.`
-        });
-      }
-      // تخصيص أسئلة حقيقية بارزة للفصل الأول والفصل التاسع كمثال واضح
-      if (ch.id === 1) {
-        list[0] = {
-          q: "سؤال (1): أي من الخصائص التالية تميز شوكيات الجلد عن غيرها من اللافقاريات؟",
-          options: ["النظام الوعائي المائي والأقدام الأنبوبية", "العمود الفقري الغضروفي", "الرئات الكتبية", "التنفس القصبي"],
-          correct: 0,
-          explain: "النظام الوعائي المائي والأقدام الأنبوبية من أبرز خصائص شوكيات الجلد."
-        };
-        list[1] = {
-          q: "سؤال (2): ما الصفات الأربع المشتركة التي تميز جميع الحبليات في مرحلة ما من حياتها؟",
-          options: [
-            "الحبل الظهري، الحبل العصبي الظهري الأنبوبي، الجيوب البلعومية، الذيل خلف الشرجي",
-            "الجمجمة العظمية، الفكوك، الزعانف، الرئتان",
-            "الهيكل الكيتيني، الأقدام الأنبوبية، الخياشيم",
-            "الحبل البطني، الدماغ المفصص، الريش"
-          ],
-          correct: 0,
-          explain: "هذه هي الصفات الحبلية الأربع الأساسية."
-        };
-      }
-      if (ch.id === 9) {
-        list[0] = {
-          q: "سؤال (1): أين تحدث تفاعلات البناء الضوئي في الخلية النباتية؟",
-          options: ["البلاستيدات الخضراء", "الليسوسومات", "الريبوسومات", "الفجوة المركزية"],
-          correct: 0,
-          explain: "البلاستيدات الخضراء هي موقع البناء الضوئي."
-        };
-        list[1] = {
-          q: "سؤال (2): ما الجزيء الأساسي لنقل الطاقة في الخلية؟",
-          options: ["ATP", "DNA", "RNA", "السليلوز"],
-          correct: 0,
-          explain: "جزيء ATP هو عملة الطاقة الرئيسية في الخلية."
-        };
-      }
-      QUESTIONS[ch.id] = list;
-    });
-
-    let currentStudent = null;
-    let activeChapterId = 1;
-
-    function getRecords() {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function saveRecords(records) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
-    }
-
-    function upsertStudentRecord() {
-      if (!currentStudent) return;
-      const records = getRecords();
-      const idx = records.findIndex((r) => r.id === currentStudent.id);
-      if (idx >= 0) {
-        records[idx] = currentStudent;
-      } else {
-        records.unshift(currentStudent);
-      }
-      saveRecords(records);
-    }
-
-    // فتح نموذج المدير عند النقر على الصورة/الأيقونة
-    document.getElementById("openAdminTrigger").addEventListener("click", () => {
-      document.getElementById("studentLoginBox").classList.add("hidden");
-      document.getElementById("adminLoginBox").classList.remove("hidden");
-    });
-
-    document.getElementById("backToStudentBtn").addEventListener("click", () => {
-      document.getElementById("adminLoginBox").classList.add("hidden");
-      document.getElementById("adminErr").classList.add("hidden");
-      document.getElementById("studentLoginBox").classList.remove("hidden");
-    });
-
-    // دخول الطالب
-    document.getElementById("studentForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const name = document.getElementById("studentName").value.trim();
-      const cls = document.getElementById("studentClass").value.trim() || "غير محدد";
-      if (!name) return;
-
-      currentStudent = {
-        id: Date.now().toString(),
-        name,
-        cls,
-        loginTime: new Date().toLocaleString("ar-SA"),
-        answers: {}, // key: `${chId}_${qIdx}` -> { selected, isCorrect }
-        score: 0,
-        answeredCount: 0
-      };
-      upsertStudentRecord();
-
-      document.getElementById("authScreen").classList.add("hidden");
-      document.getElementById("studentApp").classList.remove("hidden");
-      document.getElementById("currentStudentBadge").textContent = `${name} (${cls})`;
-      renderChapters();
-      renderChapterPanel(1);
-    });
-
-    // دخول المدير
-    document.getElementById("adminForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const user = document.getElementById("adminUser").value.trim();
-      const pass = document.getElementById("adminPass").value.trim();
-      if (user === "Hozan" && pass === "2010") {
-        document.getElementById("adminErr").classList.add("hidden");
-        document.getElementById("authScreen").classList.add("hidden");
-        document.getElementById("adminApp").classList.remove("hidden");
-        renderAdminDashboard();
-      } else {
-        document.getElementById("adminErr").classList.remove("hidden");
-      }
-    });
-
-    function getChapterScore(chId) {
-      if (!currentStudent) return 0;
-      let s = 0;
-      for (let i = 0; i < 20; i++) {
-        const ans = currentStudent.answers[`${chId}_${i}`];
-        if (ans && ans.isCorrect) s++;
-      }
-      return s;
-    }
-
-    function renderChapters() {
-      const grid = document.getElementById("chaptersGrid");
-      grid.innerHTML = CHAPTERS.map((ch) => {
-        const s = getChapterScore(ch.id);
-        return `
-          <div class="ch-card ${ch.id === activeChapterId ? "active" : ""}" onclick="selectChapter(${ch.id})">
-            <div class="ch-num">الفصل ${ch.id}</div>
-            <div class="ch-title">${ch.title}</div>
-            <div class="ch-score">درجة الفصل: ${s} / 20</div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    window.selectChapter = function(chId) {
-      activeChapterId = chId;
-      renderChapters();
-      renderChapterPanel(chId);
-    };
-
-    function renderChapterPanel(chId) {
-      const ch = CHAPTERS.find((c) => c.id === chId);
-      const qs = QUESTIONS[chId] || [];
-      const panel = document.getElementById("chapterPanel");
-
-      let html = `
-        <h2>الفصل ${ch.id}: ${ch.title}</h2>
-        <div class="summary-box">
-          <strong>ملخص الفصل:</strong>
-          <p>${ch.summary}</p>
-        </div>
-        <h3 style="margin-bottom: 12px;">أسئلة المراجعة (20 سؤالاً)</h3>
-      `;
-
-      qs.forEach((item, idx) => {
-        const saved = currentStudent.answers[`${chId}_${idx}`];
-        html += `<div class="q-item"><div class="q-title">${item.q}</div>`;
-        item.options.forEach((opt, optIdx) => {
-          let cls = "opt-btn";
-          if (saved) {
-            if (optIdx === item.correct) cls += " correct";
-            else if (optIdx === saved.selected && !saved.isCorrect) cls += " wrong";
-          }
-          html += `<button class="${cls}" onclick="answerQuestion(${chId}, ${idx}, ${optIdx})">${opt}</button>`;
-        });
-        if (saved) {
-          html += `<div class="explain">${saved.isCorrect ? "✅ إجابة صحيحة: " : "❌ إجابة خاطئة: "}${item.explain}</div>`;
+      const CHAPTERS = [
+        {
+          id: 1,
+          title: "شوكيات الجلد واللافقاريات الحبلية",
+          summary:
+            "شوكيات الجلد ذات تناظر شعاعي في الطور البالغ وجانبي في اليرقي، وتمتلك نظاماً وعائياً مائياً وأقداماً أنبوبية وهيكل كلسي داخلي. الحبليات تشترك في 4 صفات: الحبل الظهري، الحبل العصبي الظهري الأنبوبي، الجيوب البلعومية، والذيل خلف الشرجي (مثل القربصات والسهيم)."
+        },
+        {
+          id: 2,
+          title: "الأسماك والبرمائيات",
+          summary:
+            "الأسماك فقاريات مائية تتنفس بالخياشيم ولها زعانف ودورة دموية مفردة (الأسماك الفكية والغضروفية والعظمية). البرمائيات تبدأ حياتها في الماء بالخياشيم ثم تتحول إلى اليابسة بالرئات والجلد الرطب، وقلبها ثلاثي الحجرات."
+        },
+        {
+          id: 3,
+          title: "الزواحف والطيور",
+          summary:
+            "الزواحف متغيرة درجة الحرارة ولها جلد حرشفي وبيوض أمينونية تمنع الجفاف. الطيور ثابتة درجة الحرارة ولها ريش وأكياس هوائية وعظام مجوفة وقلب رباعي الحجرات."
+        },
+        {
+          id: 4,
+          title: "الثدييات",
+          summary:
+            "تتميز الثدييات بوجود الشعر والغدد اللبنية لإرضاع الصغار، وثبات درجة الحرارة، والحجاب الحاجز، وتُقسم إلى أولية (تضع بيضاً)، كيسية، ومشيمية."
+        },
+        {
+          id: 5,
+          title: "مقدمة في النباتات",
+          summary:
+            "النباتات حقيقية النوى متعددة الخلايا ذاتية التغذية ولها جدر خلوية من السليلوز وتعاقب أجيال. تُقسم إلى لاوعائية (مثل الحزازيات) ووعائية لابذرية (مثل السرخسيات) ووعائية بذرية."
+        },
+        {
+          id: 6,
+          title: "تركيب النبات ووظائف أجزائه",
+          summary:
+            "تتكون النباتات من خلايا برانشيمية وكولنشيمية وإسكلرنشيمية وأنسجة مولدة ووعائية (الخشب لنقل الماء واللحاء لنقل الغذاء) وجذور وسيقان وأوراق وهرمونات نباتية كالأكسينات."
+        },
+        {
+          id: 7,
+          title: "التكاثر في النباتات الزهرية",
+          summary:
+            "الزهرة عضو التكاثر في معطيات البذور (الكأس، التويج، السداة، الكربلة). يحدث الإخصاب المزدوج لتكوين الجنين والإندوسبيرم، وتتحول المبيض إلى ثمرة والبويضة إلى بذرة."
+        },
+        {
+          id: 8,
+          title: "تركيب الخلية ووظائفها",
+          summary:
+            "تشمل النظرية الخلوية، والفرق بين بدائية وحقيقية النوى، والغشاء البلازمي والنقل النشط والسلبي، والعضيات مثل الميتوكوندريا والريبوسومات والشبكة الإندوبلازمية وجهاز جولجي والبلاستيدات."
+        },
+        {
+          id: 9,
+          title: "الطاقة الخلوية",
+          summary:
+            "جزيء ATP ناقل الطاقة. البناء الضوئي في البلاستيدات يحول الطاقة الضوئية إلى كيميائية (تفاعلات ضوئية وحلقة كالفن). التنفس الخلوي يحلل الجلوكوز لإنتاج ATP (تحلل سكري، حلقة كربس، سلسلة نقل الإلكترون)."
         }
-        html += `</div>`;
+      ];
+
+      // إنشاء 20 سؤالاً لكل فصل (180 سؤالاً إجمالاً)
+      const QUESTIONS_BY_CHAPTER = {};
+      CHAPTERS.forEach((ch) => {
+        const list = [];
+        for (let i = 1; i <= 20; i++) {
+          list.push({
+            q: `سؤال (${i}) – ${ch.title}: أي مما يلي يرتبط مباشرة بموضوع "${ch.title}"؟`,
+            options: [
+              `مفهوم علمي أساسي ضمن ${ch.title}`,
+              "خاصية غير مرتبطة بهذا الفصل",
+              "عملية تحدث في الفيروسات فقط",
+              "مصطلح خاص بالمعادن غير العضوية"
+            ],
+            correct: 0,
+            explain: `الاختيار الأول صحيح لأنه يعبر عن مفهوم رئيسي في ${ch.title}.`
+          });
+        }
+        QUESTIONS_BY_CHAPTER[ch.id] = list;
       });
 
-      panel.innerHTML = html;
-    }
+      let currentStudent = null;
+      let activeChapterId = 1;
 
-    window.answerQuestion = function(chId, qIdx, optIdx) {
-      const q = QUESTIONS[chId][qIdx];
-      const isCorrect = optIdx === q.correct;
-      currentStudent.answers[`${chId}_${qIdx}`] = { selected: optIdx, isCorrect };
-
-      const allVals = Object.values(currentStudent.answers);
-      currentStudent.answeredCount = allVals.length;
-      currentStudent.score = allVals.filter((v) => v.isCorrect).length;
-
-      upsertStudentRecord();
-      renderChapters();
-      renderChapterPanel(chId);
-    };
-
-    function renderAdminDashboard() {
-      const records = getRecords();
-      const totalStudents = records.length;
-      const avgScore = totalStudents
-        ? (records.reduce((acc, r) => acc + (r.score || 0), 0) / totalStudents).toFixed(1)
-        : 0;
-
-      document.getElementById("statsGrid").innerHTML = `
-        <div class="stat-card"><div class="stat-val">${totalStudents}</div><div>عدد الطلاب المسجلين</div></div>
-        <div class="stat-card"><div class="stat-val">${avgScore}</div><div>متوسط الدرجات (من 180)</div></div>
-        <div class="stat-card"><div class="stat-val">9</div><div>عدد الفصول</div></div>
-      `;
-
-      const tbody = document.getElementById("studentsTableBody");
-      if (!records.length) {
-        tbody.innerHTML = `<tr><td colspan="6">لا توجد سجلات دخول للطلاب حتى الآن.</td></tr>`;
-        return;
+      function loadRecords() {
+        try {
+          const raw = localStorage.getItem(RECORDS_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (err) {
+          return [];
+        }
       }
 
-      tbody.innerHTML = records.map((r, i) => `
-        <tr>
-          <td>${i + 1}</td>
-          <td><strong>${r.name}</strong></td>
-          <td>${r.cls}</td>
-          <td>${r.loginTime}</td>
-          <td>${r.answeredCount || 0} / 180</td>
-          <td><strong>${r.score || 0}</strong> / 180</td>
-        </tr>
-      `).join("");
-    }
+      function saveRecords(records) {
+        try {
+          localStorage.setItem(RECORDS_STORAGE_KEY, JSON.stringify(records));
+        } catch (err) {
+          console.error("Failed to save records:", err);
+        }
+      }
 
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      currentStudent = null;
-      document.getElementById("studentApp").classList.add("hidden");
-      document.getElementById("authScreen").classList.remove("hidden");
-      document.getElementById("studentForm").reset();
-    });
+      function upsertCurrentStudent() {
+        if (!currentStudent) return;
+        const records = loadRecords();
+        const index = records.findIndex((r) => r.id === currentStudent.id);
+        if (index >= 0) {
+          records[index] = currentStudent;
+        } else {
+          records.unshift(currentStudent);
+        }
+        saveRecords(records);
+      }
 
-    document.getElementById("adminLogoutBtn").addEventListener("click", () => {
-      document.getElementById("adminApp").classList.add("hidden");
-      document.getElementById("authScreen").classList.remove("hidden");
-      document.getElementById("adminLoginBox").classList.add("hidden");
-      document.getElementById("studentLoginBox").classList.remove("hidden");
-      document.getElementById("adminForm").reset();
-    });
+      function getChapterScore(chId) {
+        if (!currentStudent) return 0;
+        let score = 0;
+        for (let i = 0; i < 20; i++) {
+          const item = currentStudent.answers[`${chId}_${i}`];
+          if (item && item.isCorrect) score++;
+        }
+        return score;
+      }
 
-    document.getElementById("clearLogsBtn").addEventListener("click", () => {
-      localStorage.removeItem(STORAGE_KEY);
-      renderAdminDashboard();
-    });
+      // فتح نموذج المدير عند النقر على الأيقونة 🧬
+      document.getElementById("adminIconBtn").addEventListener("click", function () {
+        document.getElementById("studentLoginBox").classList.add("hidden");
+        document.getElementById("adminLoginBox").classList.remove("hidden");
+        document.getElementById("adminLoginError").classList.add("hidden");
+      });
+
+      document.getElementById("backToStudentLoginBtn").addEventListener("click", function () {
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("studentLoginBox").classList.remove("hidden");
+      });
+
+      // تسجيل دخول الطالب
+      document.getElementById("studentLoginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const name = document.getElementById("studentNameInput").value.trim();
+        const cls = document.getElementById("studentClassInput").value.trim() || "غير محدد";
+        if (!name) return;
+
+        currentStudent = {
+          id: "stu_" + Date.now(),
+          name: name,
+          cls: cls,
+          loginTime: new Date().toLocaleString("ar-SA"),
+          answers: {},
+          answeredCount: 0,
+          score: 0
+        };
+        upsertCurrentStudent();
+
+        document.getElementById("authScreen").classList.add("hidden");
+        document.getElementById("studentApp").classList.remove("hidden");
+        document.getElementById("activeStudentBadge").textContent = `${name} (${cls})`;
+
+        activeChapterId = 1;
+        renderChaptersGrid();
+        renderChapterPanel(activeChapterId);
+      });
+
+      // تسجيل دخول المدير
+      document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const user = document.getElementById("adminUserInput").value.trim();
+        const pass = document.getElementById("adminPassInput").value.trim();
+
+        if (user === ADMIN_USER && pass === ADMIN_PASS) {
+          document.getElementById("adminLoginError").classList.add("hidden");
+          document.getElementById("authScreen").classList.add("hidden");
+          document.getElementById("adminApp").classList.remove("hidden");
+          loadGithubConfigIntoForm();
+          renderAdminDashboard();
+        } else {
+          document.getElementById("adminLoginError").classList.remove("hidden");
+        }
+      });
+
+      function renderChaptersGrid() {
+        const grid = document.getElementById("chaptersGrid");
+        grid.innerHTML = CHAPTERS.map((ch) => {
+          const chScore = getChapterScore(ch.id);
+          const isActive = ch.id === activeChapterId ? "active" : "";
+          return `
+            <div class="chapter-card ${isActive}" onclick="window.selectBioChapter(${ch.id})">
+              <div class="chapter-num">الفصل ${ch.id}</div>
+              <div class="chapter-name">${ch.title}</div>
+              <div class="chapter-meta">درجة الفصل: ${chScore} / 20</div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      window.selectBioChapter = function (chId) {
+        activeChapterId = chId;
+        renderChaptersGrid();
+        renderChapterPanel(chId);
+      };
+
+      function renderChapterPanel(chId) {
+        const chapter = CHAPTERS.find((c) => c.id === chId) || CHAPTERS[0];
+        const questions = QUESTIONS_BY_CHAPTER[chapter.id] || [];
+        const panel = document.getElementById("chapterContentPanel");
+
+        let html = `
+          <h2>الفصل ${chapter.id}: ${chapter.title}</h2>
+          <div class="summary-box">
+            <strong>ملخص الفصل:</strong>
+            <p style="margin-top: 6px;">${chapter.summary}</p>
+          </div>
+          <h3 style="margin-bottom: 14px; font-size: 17px;">أسئلة المراجعة (20 سؤالاً)</h3>
+        `;
+
+        questions.forEach((item, qIdx) => {
+          const saved = currentStudent ? currentStudent.answers[`${chapter.id}_${qIdx}`] : null;
+          html += `<div class="question-card"><div class="question-text">${item.q}</div>`;
+
+          item.options.forEach((opt, optIdx) => {
+            let cls = "option-btn";
+            if (saved) {
+              if (optIdx === item.correct) cls += " correct";
+              else if (optIdx === saved.selected && !saved.isCorrect) cls += " wrong";
+            }
+            html += `<button type="button" class="${cls}" onclick="window.answerBioQuestion(${chapter.id}, ${qIdx}, ${optIdx})">${opt}</button>`;
+          });
+
+          if (saved) {
+            const prefix = saved.isCorrect ? "✅ إجابة صحيحة: " : "❌ إجابة غير صحيحة: ";
+            html += `<div class="explanation-box">${prefix}${item.explain}</div>`;
+          }
+
+          html += `</div>`;
+        });
+
+        panel.innerHTML = html;
+      }
+
+      window.answerBioQuestion = function (chId, qIdx, optIdx) {
+        if (!currentStudent) return;
+        const question = QUESTIONS_BY_CHAPTER[chId][qIdx];
+        const isCorrect = optIdx === question.correct;
+        currentStudent.answers[`${chId}_${qIdx}`] = { selected: optIdx, isCorrect: isCorrect };
+
+        const vals = Object.values(currentStudent.answers);
+        currentStudent.answeredCount = vals.length;
+        currentStudent.score = vals.filter((v) => v.isCorrect).length;
+
+        upsertCurrentStudent();
+        renderChaptersGrid();
+        renderChapterPanel(chId);
+      };
+
+      function renderAdminDashboard() {
+        const records = loadRecords();
+        const totalStudents = records.length;
+        const avgScore = totalStudents
+          ? (records.reduce((sum, r) => sum + (r.score || 0), 0) / totalStudents).toFixed(1)
+          : "0.0";
+
+        document.getElementById("adminStatsGrid").innerHTML = `
+          <div class="stat-card">
+            <div class="stat-number">${totalStudents}</div>
+            <div class="stat-label">عدد الطلاب المسجلين</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">${avgScore}</div>
+            <div class="stat-label">متوسط الدرجات (من 180)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number">9</div>
+            <div class="stat-label">عدد الفصول الدراسية</div>
+          </div>
+        `;
+
+        const tbody = document.getElementById("studentsTableBody");
+        if (!records.length) {
+          tbody.innerHTML = `<tr><td colspan="6">لا توجد سجلات دخول للطلاب حتى الآن.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = records.map((rec, idx) => `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${rec.name}</strong></td>
+            <td>${rec.cls}</td>
+            <td>${rec.loginTime}</td>
+            <td>${rec.answeredCount || 0} / 180</td>
+            <td><strong>${rec.score || 0}</strong> / 180</td>
+          </tr>
+        `).join("");
+      }
+
+      // إعدادات وأدوات GitHub
+      function getGithubConfig() {
+        try {
+          const raw = localStorage.getItem(GH_CONFIG_STORAGE_KEY);
+          return raw ? JSON.parse(raw) : { owner: "", repo: "", branch: "main", token: "" };
+        } catch (err) {
+          return { owner: "", repo: "", branch: "main", token: "" };
+        }
+      }
+
+      function loadGithubConfigIntoForm() {
+        const cfg = getGithubConfig();
+        document.getElementById("ghOwner").value = cfg.owner || "";
+        document.getElementById("ghRepo").value = cfg.repo || "";
+        document.getElementById("ghBranch").value = cfg.branch || "main";
+        document.getElementById("ghToken").value = cfg.token || "";
+      }
+
+      function setGhStatus(message, type) {
+        const box = document.getElementById("ghStatusBox");
+        box.className = "status-box " + (type === "ok" ? "status-ok" : type === "err" ? "status-err" : "status-info");
+        box.textContent = message;
+      }
+
+      document.getElementById("saveGhConfigBtn").addEventListener("click", function () {
+        const cfg = {
+          owner: document.getElementById("ghOwner").value.trim(),
+          repo: document.getElementById("ghRepo").value.trim(),
+          branch: document.getElementById("ghBranch").value.trim() || "main",
+          token: document.getElementById("ghToken").value.trim()
+        };
+        localStorage.setItem(GH_CONFIG_STORAGE_KEY, JSON.stringify(cfg));
+        setGhStatus("تم حفظ إعدادات مستودع GitHub بنجاح.", "ok");
+      });
+
+      document.getElementById("downloadIndexBtn").addEventListener("click", function () {
+        const htmlContent = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        const blob = new Blob([htmlContent], { type: "text/html;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "index.html";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        setGhStatus("تم تحميل ملف index.html جاهزاً للرفع إلى مستودع GitHub.", "ok");
+      });
+
+      document.getElementById("exportJsonBtn").addEventListener("click", function () {
+        const records = loadRecords();
+        const jsonContent = JSON.stringify(records, null, 2);
+        const blob = new Blob([jsonContent], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "students-log.json";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        setGhStatus("تم تصدير ملف students-log.json بنجاح.", "ok");
+      });
+
+      document.getElementById("syncLogsToGhBtn").addEventListener("click", async function () {
+        const owner = document.getElementById("ghOwner").value.trim();
+        const repo = document.getElementById("ghRepo").value.trim();
+        const branch = document.getElementById("ghBranch").value.trim() || "main";
+        const token = document.getElementById("ghToken").value.trim();
+
+        if (!owner || !repo || !token) {
+          setGhStatus("يرجى إدخال (Owner) و(Repository) و(GitHub PAT) للمزامنة المباشرة مع GitHub.", "err");
+          return;
+        }
+
+        setGhStatus("جاري مزامنة سجل الطلاب مع GitHub...", "info");
+
+        try {
+          const apiPath = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/students-log.json`;
+          const headers = {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          };
+
+          let sha = undefined;
+          const getRes = await fetch(`${apiPath}?ref=${encodeURIComponent(branch)}`, { headers: headers });
+          if (getRes.ok) {
+            const existingFile = await getRes.json();
+            sha = existingFile.sha;
+          }
+
+          const jsonStr = JSON.stringify(loadRecords(), null, 2);
+          const utf8Bytes = new TextEncoder().encode(jsonStr);
+          let binaryStr = "";
+          for (let i = 0; i < utf8Bytes.length; i++) {
+            binaryStr += String.fromCharCode(utf8Bytes[i]);
+          }
+          const base64Content = btoa(binaryStr);
+
+          const putBody = {
+            message: `Update students-log.json (${new Date().toISOString()})`,
+            content: base64Content,
+            branch: branch
+          };
+          if (sha) putBody.sha = sha;
+
+          const putRes = await fetch(apiPath, {
+            method: "PUT",
+            headers: headers,
+            body: JSON.stringify(putBody)
+          });
+
+          if (!putRes.ok) {
+            const errData = await putRes.json().catch(() => ({}));
+            throw new Error(errData.message || `HTTP ${putRes.status}`);
+          }
+
+          setGhStatus(`تمت مزامنة students-log.json مع ${owner}/${repo} (${branch}) بنجاح!`, "ok");
+        } catch (err) {
+          setGhStatus(`تعذرت المزامنة مع GitHub: ${err.message}`, "err");
+        }
+      });
+
+      document.getElementById("clearRecordsBtn").addEventListener("click", function () {
+        localStorage.removeItem(RECORDS_STORAGE_KEY);
+        renderAdminDashboard();
+      });
+
+      document.getElementById("studentLogoutBtn").addEventListener("click", function () {
+        currentStudent = null;
+        document.getElementById("studentApp").classList.add("hidden");
+        document.getElementById("authScreen").classList.remove("hidden");
+        document.getElementById("studentLoginForm").reset();
+      });
+
+      document.getElementById("adminLogoutBtn").addEventListener("click", function () {
+        document.getElementById("adminApp").classList.add("hidden");
+        document.getElementById("authScreen").classList.remove("hidden");
+        document.getElementById("adminLoginBox").classList.add("hidden");
+        document.getElementById("studentLoginBox").classList.remove("hidden");
+        document.getElementById("adminLoginForm").reset();
+      });
+    })();
   </script>
 </body>
 </html>
